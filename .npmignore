@@ -1,0 +1,40 @@
+# Database files - NEVER publish
+/data/
+**/data/
+**/db.json
+
+# Development
+/src/
+/docs/
+/agents/
+/scripts/
+/worker/
+/shared-sse/
+/copilot-api/
+/CLIProxyAPI/
+
+# Config files
+*.md
+!README.md
+.gitignore
+.env*
+jsconfig.json
+eslint.config.mjs
+postcss.config.mjs
+next.config.mjs
+tsconfig.json
+
+# Build artifacts that shouldn't be published
+.next/cache/
+.next/standalone/data/
+
+
+# Publish junk — never ship nested tarballs or tests (pro.35 tarball carried both)
+*.tgz
+**/*.tgz
+/tests/
+**/tests/
+*.log
+/.next-cli-build/cache/
+/cli/.build-home/
+/cli/app/data/

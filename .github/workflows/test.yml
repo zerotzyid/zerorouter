@@ -1,0 +1,65 @@
+name: test
+
+on:
+  push:
+    branches: [master, "pro*-release"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies (lockfile)
+        run: npm ci
+      - name: Install test dependencies
+        run: npm --prefix tests ci --legacy-peer-deps
+      # pro29 font-subset coverage check needs fontTools (+brotli for woff2);
+      # without it that test would silently skip in CI.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install fontTools (font subset test)
+        run: pip install fonttools brotli
+      # STT tests (codex-stt-transport, codex-stt-persisted-refresh,
+      # gemini-live-stt) transcode audio via a spawned ffmpeg; the runner
+      # image does not ship it, so those tests fail with ENOENT in CI.
+      - name: Install ffmpeg (STT tests)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Build
+        run: npm run build
+      - name: Test
+        run: npm test
+
+  # Easypanel/Docker users build from the Dockerfile; pro.40 shipped an
+  # Alpine base whose musl build died on lightningcss because the lockfile
+  # only pins gnu native bindings. Build the image in CI so that path can
+  # never silently break again.
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t zr-router:ci .
+      # Run it the Easypanel way (PORT=80, custom DATA_DIR on a fresh
+      # root-owned volume) and require the image HEALTHCHECK to go
+      # healthy: a hardcoded-port healthcheck restart-looped pro.40 there.
+      - name: Run container (Easypanel shape) and wait healthy
+        run: |
+          docker volume create 9r-data
+          docker run -d --name 9r-ci -e PORT=80 -e DATA_DIR=/app/datalive \
+            -v 9r-data:/app/datalive zr-router:ci
+          for i in $(seq 1 36); do
+            status=$(docker inspect -f '{{.State.Health.Status}}' 9r-ci)
+            echo "health=$status"
+            [ "$status" = healthy ] && break
+            [ "$status" = unhealthy ] && { docker logs 9r-ci; exit 1; }
+            sleep 5
+          done
+          [ "$(docker inspect -f '{{.State.Health.Status}}' 9r-ci)" = healthy ]
+          docker exec 9r-ci wget -qO- http://127.0.0.1:80/api/health
+          [ "$(docker inspect -f '{{.RestartCount}}' 9r-ci)" = 0 ]

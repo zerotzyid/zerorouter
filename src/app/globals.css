@@ -1,0 +1,1531 @@
+/* source() sets scan base to src/ for both webpack + Turbopack; auto-detection still skips binaries + gitignore */
+@import "tailwindcss" source("../");
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Hide icon ligature text until font is ready */
+.material-symbols-outlined { opacity: 0; }
+.fonts-loaded .material-symbols-outlined { opacity: 1; transition: opacity .12s ease-out; }
+
+/* ============================================================
+   9Router palette — adopted from 9remote_private/web
+   Brand orange (dark) / soft coral (light), neutral warm bases
+   ============================================================ */
+:root {
+  /* Brand scale (light) - centered on #E56A4A */
+  --color-brand-50: #fdf1ed;
+  --color-brand-100: #fadccf;
+  --color-brand-200: #f4b59c;
+  --color-brand-300: #ee8d6a;
+  --color-brand-400: #ea7855;
+  --color-brand-500: #E56A4A;
+  --color-brand-600: #cc5236;
+  --color-brand-700: #a64027;
+  --color-brand-800: #7a2f1d;
+  --color-brand-900: #4d1e12;
+
+  /* Primary (legacy alias for backward compat with existing components) */
+  --color-primary: var(--color-brand-500);
+  --color-primary-hover: var(--color-brand-600);
+
+  /* Surfaces & backgrounds (light neumorphism — mirror of the dark
+     language, owner order 2026-12-11): cool gray-lavender page, white
+     floating slabs, soft diffused drop shadows below only. */
+  --color-bg: #E9EAF0;
+  --color-bg-alt: #DFE1EA;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F4F5F9;
+  --color-surface-3: #E9EAF1;
+  --color-sidebar: #FFFFFF;
+
+  /* Borders */
+  --color-border: #E2E3EC;
+  --color-border-subtle: #ECECF3;
+
+  /* Text */
+  --color-text: #17171F;
+  --color-text-main: #17171F;
+  --color-text-muted: #5E5E6E;
+  --color-text-subtle: #6E6E80;
+
+  /* Status */
+  --color-danger: #DC2626;
+  --color-success: #047857;
+  --color-warning: #B45309;
+  --color-info: #2563EB;
+
+  /* Radius */
+  --radius-brand: 10px;
+  --radius-brand-lg: 14px;
+
+  /* Floating shadows — one soft drop shadow below the slab + top sheen,
+     same geometry as dark. Inset stays only for carved fields/tracks. */
+  --shadow-soft: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 16px 32px rgba(31, 31, 51, 0.10);
+  --shadow-warm: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 20px 40px rgba(31, 31, 51, 0.12);
+  --shadow-elevated: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 24px 48px rgba(31, 31, 51, 0.14);
+  --shadow-elev: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 24px 48px rgba(31, 31, 51, 0.14);
+  --shadow-neu-inset: inset 3px 3px 6px rgba(31, 31, 51, 0.10), inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+  --shadow-neu-btn: 0 8px 18px rgba(31, 31, 51, 0.18);
+  --shadow-focus: 0 0 0 3px rgba(229,106,74,0.18);
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Brand scale (dark) - centered on #E56A4A, same as light for consistency */
+  --color-brand-50: #fdf1ed;
+  --color-brand-100: #fadccf;
+  --color-brand-200: #f4b59c;
+  --color-brand-300: #ee8d6a;
+  --color-brand-400: #ea7855;
+  --color-brand-500: #E56A4A;
+  --color-brand-600: #cc5236;
+  --color-brand-700: #a64027;
+  --color-brand-800: #7a2f1d;
+  --color-brand-900: #4d1e12;
+
+  --color-primary: #E56A4A;
+  --color-primary-hover: #cc5236;
+
+  /* Surfaces (dark neumorphism — single default theme, owner order
+     2026-11-02): near-black base, raised gradient slabs, soft dual
+     shadows (dark below-right, faint light above-left). */
+  --color-bg: #121214;
+  --color-bg-alt: #0d0d12;
+  --color-surface: #14141c;
+  --color-surface-2: #1a1a24;
+  --color-surface-3: #22222e;
+  --color-sidebar: #0c0c11;
+
+  --color-border: #26262f;
+  --color-border-subtle: #1c1c26;
+
+  --color-text: #f2f2f5;
+  --color-text-main: #f2f2f5;
+  --color-text-muted: #9b9ba8;
+  --color-text-subtle: #8A8A99;
+
+  --color-danger: #ef4444;
+  --color-success: #22c55e;
+  --color-warning: #fbbf24;
+  --color-info: #60a5fa;
+
+  /* Floating shadows — big soft drop shadows below the slab only, never
+     the embossed dual-light look. A faint top sheen (light catching the
+     slab's top edge) + a restrained accent aura on primary actions keep
+     it premium-trendy, not halo. Inset stays only for carved fields
+     and switch tracks. */
+  --shadow-soft: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 32px rgba(0, 0, 0, 0.5);
+  --shadow-warm: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 20px 40px rgba(0, 0, 0, 0.55);
+  --shadow-elevated: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 24px 48px rgba(0, 0, 0, 0.6);
+  --shadow-elev: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 24px 48px rgba(0, 0, 0, 0.6);
+  --shadow-neu-inset: inset 3px 3px 6px rgba(0, 0, 0, 0.55), inset -3px -3px 6px rgba(255, 255, 255, 0.04);
+  --shadow-neu-btn: 0 8px 18px rgba(0, 0, 0, 0.5);
+  --shadow-focus: 0 0 0 3px rgba(229, 106, 74, 0.18);
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   9Router Pro — accent themes (data-accent on <html>)
+   Overrides ONLY the brand scale + brand-tinted shadows, so an
+   accent costs zero extra CSS in components and works in both
+   light and dark mode. Default (no attribute) = original coral.
+   ============================================================ */
+:root[data-accent="violet"] {
+  --color-brand-50: #F5F3FF; --color-brand-100: #EDE9FE; --color-brand-200: #DDD6FE;
+  --color-brand-300: #C4B5FD; --color-brand-400: #A78BFA; --color-brand-500: #8B5CF6;
+  --color-brand-600: #7C3AED; --color-brand-700: #6D28D9; --color-brand-800: #5B21B6;
+  --color-brand-900: #4C1D95;
+  --color-primary: var(--color-brand-500); --color-primary-hover: var(--color-brand-600);
+  --shadow-warm: 0 2px 12px -2px rgba(139, 92, 246, 0.20);
+  --shadow-focus: 0 0 0 3px rgba(139, 92, 246, 0.18);
+}
+:root[data-accent="azure"] {
+  --color-brand-50: #EFF6FF; --color-brand-100: #DBEAFE; --color-brand-200: #BFDBFE;
+  --color-brand-300: #93C5FD; --color-brand-400: #60A5FA; --color-brand-500: #3B82F6;
+  --color-brand-600: #2563EB; --color-brand-700: #1D4ED8; --color-brand-800: #1E40AF;
+  --color-brand-900: #1E3A8A;
+  --color-primary: var(--color-brand-500); --color-primary-hover: var(--color-brand-600);
+  --shadow-warm: 0 2px 12px -2px rgba(59, 130, 246, 0.20);
+  --shadow-focus: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+:root[data-accent="emerald"] {
+  --color-brand-50: #ECFDF5; --color-brand-100: #D1FAE5; --color-brand-200: #A7F3D0;
+  --color-brand-300: #6EE7B7; --color-brand-400: #34D399; --color-brand-500: #10B981;
+  --color-brand-600: #059669; --color-brand-700: #047857; --color-brand-800: #065F46;
+  --color-brand-900: #064E3B;
+  --color-primary: var(--color-brand-500); --color-primary-hover: var(--color-brand-600);
+  --shadow-warm: 0 2px 12px -2px rgba(16, 185, 129, 0.20);
+  --shadow-focus: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+:root[data-accent="rose"] {
+  --color-brand-50: #FFF1F2; --color-brand-100: #FFE4E6; --color-brand-200: #FECDD3;
+  --color-brand-300: #FDA4AF; --color-brand-400: #FB7185; --color-brand-500: #F43F5E;
+  --color-brand-600: #E11D48; --color-brand-700: #BE123C; --color-brand-800: #9F1239;
+  --color-brand-900: #881337;
+  --color-primary: var(--color-brand-500); --color-primary-hover: var(--color-brand-600);
+  --shadow-warm: 0 2px 12px -2px rgba(244, 63, 94, 0.20);
+  --shadow-focus: 0 0 0 3px rgba(244, 63, 94, 0.18);
+}
+:root[data-accent="amber"] {
+  --color-brand-50: #FFFBEB; --color-brand-100: #FEF3C7; --color-brand-200: #FDE68A;
+  --color-brand-300: #FCD34D; --color-brand-400: #FBBF24; --color-brand-500: #F59E0B;
+  --color-brand-600: #D97706; --color-brand-700: #B45309; --color-brand-800: #92400E;
+  --color-brand-900: #78350F;
+  --color-primary: var(--color-brand-500); --color-primary-hover: var(--color-brand-600);
+  --shadow-warm: 0 2px 12px -2px rgba(245, 158, 11, 0.20);
+  --shadow-focus: 0 0 0 3px rgba(245, 158, 11, 0.18);
+}
+:root[data-accent="cyan"] {
+  --color-brand-50: #ECFEFF; --color-brand-100: #CFFAFE; --color-brand-200: #A5F3FC;
+  --color-brand-300: #67E8F9; --color-brand-400: #22D3EE; --color-brand-500: #06B6D4;
+  --color-brand-600: #0891B2; --color-brand-700: #0E7490; --color-brand-800: #155E75;
+  --color-brand-900: #164E63;
+  --color-primary: var(--color-brand-500); --color-primary-hover: var(--color-brand-600);
+  --shadow-warm: 0 2px 12px -2px rgba(6, 182, 212, 0.20);
+  --shadow-focus: 0 0 0 3px rgba(6, 182, 212, 0.18);
+}
+/* Custom accent: the entire scale is derived from one base color the user
+   picks freely (slider/picker in the header menu). --color-brand-base is
+   set inline on <html> and persisted in localStorage (constants/accents.js);
+   the default below keeps "custom" sane if the variable is ever missing. */
+:root {
+  --color-brand-base: #8B5CF6;
+}
+:root[data-accent="custom"] {
+  --color-brand-50: color-mix(in srgb, var(--color-brand-base) 8%, white);
+  --color-brand-100: color-mix(in srgb, var(--color-brand-base) 16%, white);
+  --color-brand-200: color-mix(in srgb, var(--color-brand-base) 32%, white);
+  --color-brand-300: color-mix(in srgb, var(--color-brand-base) 55%, white);
+  --color-brand-400: color-mix(in srgb, var(--color-brand-base) 78%, white);
+  --color-brand-500: var(--color-brand-base);
+  --color-brand-600: color-mix(in srgb, var(--color-brand-base) 82%, black);
+  --color-brand-700: color-mix(in srgb, var(--color-brand-base) 64%, black);
+  --color-brand-800: color-mix(in srgb, var(--color-brand-base) 48%, black);
+  --color-brand-900: color-mix(in srgb, var(--color-brand-base) 34%, black);
+  --color-primary: var(--color-brand-500); --color-primary-hover: var(--color-brand-600);
+  --shadow-warm: 0 2px 12px -2px color-mix(in srgb, var(--color-brand-base) 20%, transparent);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-brand-base) 18%, transparent);
+}
+/* Hue slider (Appearance section in the header menu). */
+input[type="range"].hue-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  outline: none;
+}
+input[type="range"].hue-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+input[type="range"].hue-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+/* ============================================================
+   9Router Pro — Neumorphism default (owner order 2026-11-02, refined
+   same day: FLOATING, not embossed; light mirror added 2026-12-11).
+   Premium floating slabs: lighter-than-page surface + thin uniform rim
+   + one big soft drop shadow below — the slab hovers above the
+   background, it is never extruded out of it (no light edge top-left,
+   no diagonal gradient, bottom edge never melts into the page).
+   Carved-in treatment stays only for fields and switch tracks.
+   This replaced the retired flat Dark Pro preset block. Dark is the
+   default mode; these rules hang off .dark, light mirrors below hang
+   off html:not(.dark).
+   ============================================================ */
+.dark body {
+  background: #121214;
+}
+
+/* Floating slabs: clearly lighter than the page, thin uniform rim
+   outlining the sheet, big soft drop shadow below. The rim is the same
+   on all sides (an outline, not a bevel) so the slab reads as a sheet
+   hovering above the background, never extruded out of it. */
+.dark .bg-surface {
+  /* No backdrop-filter: gradient is near-opaque over a flat page bg, so
+     blur was invisible but forced a full repaint per card on scroll —
+     the main jank source on low-end phones. */
+  background-image: linear-gradient(180deg, rgba(26, 26, 36, 0.94), rgba(18, 18, 25, 0.97));
+  border: 1px solid transparent;
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 24px 48px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.dark .bg-surface-2 {
+  background-image: linear-gradient(180deg, rgba(30, 30, 42, 0.60), rgba(22, 22, 30, 0.70));
+  border: 1px solid transparent;
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 10px 20px rgba(0, 0, 0, 0.45);
+}
+.dark .bg-surface-3 {
+  background-image: linear-gradient(180deg, rgba(32, 32, 44, 0.55), rgba(24, 24, 32, 0.65));
+  border: 1px solid transparent;
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 14px rgba(0, 0, 0, 0.40);
+}
+
+/* Carved beds (code/log viewers, segmented tracks): inset, never raised. */
+.neu-inset {
+  background-color: #0e0e12;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: var(--shadow-neu-inset);
+}
+.dark pre[class*="dark:bg-white/5"] {
+  background-color: #0e0e12;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: var(--shadow-neu-inset);
+}
+
+/* Segmented toggles, global: one inset track (like the reference's
+   Toggle Off) holding a single floating gradient pill for the active
+   choice — not two separate slabs with a seam. */
+.dark .seg-track {
+  background-color: #0e0e12;
+  box-shadow: var(--shadow-neu-inset);
+}
+
+/* Sidebar + header: same slab treatment, shape unchanged. */
+.dark aside,
+.dark header {
+  background-image: linear-gradient(180deg, #1c1c28, #13131a);
+  border-color: transparent;
+}
+.dark aside {
+  margin: 12px;
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 48px rgba(0, 0, 0, 0.50);
+}
+.dark header {
+  margin: 12px 12px 0;
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Sidebar nav: hover lifts, active presses in. */
+.dark aside nav a {
+  color: #bcbcc4;
+  border-radius: 16px;
+}
+.dark aside nav a .material-symbols-outlined,
+.dark aside nav button .material-symbols-outlined {
+  color: color-mix(in srgb, var(--color-brand-500) 52%, #d9d9e4);
+}
+.dark aside nav a:hover {
+  background-image: linear-gradient(180deg, #1c1c28, #16161f);
+  box-shadow: var(--shadow-soft);
+}
+.dark aside nav a:hover .material-symbols-outlined {
+  color: var(--color-brand-400);
+}
+/* Active nav item: a lifted pill, not a pressed hole. */
+.dark aside nav a.text-primary {
+  background: color-mix(in srgb, var(--color-brand-500) 13%, transparent);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+}
+.dark aside nav a.text-primary .material-symbols-outlined {
+  color: var(--color-brand-400);
+}
+
+/* Header icons: bright neutral. */
+.dark header .material-symbols-outlined {
+  color: #c9c9d1;
+}
+
+/* Headings stay solid — gradient type reads as decoration. */
+.dark main h1,
+.dark main h2 {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--color-text);
+}
+
+/* Fields carve in: darker bed + inset shadow, no border. */
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.dark select {
+  background-color: #0e0e12;
+  border-color: transparent;
+  border-radius: 999px;
+  box-shadow: var(--shadow-neu-inset);
+}
+.dark textarea {
+  background-color: #0e0e12;
+  border-color: transparent;
+  border-radius: 20px;
+  box-shadow: var(--shadow-neu-inset);
+}
+
+/* Brand actions: accent gradient slab + drop shadow. Pressing lowers
+   the slab (shadow shrinks) instead of sinking it in. */
+.dark .bg-brand-500,
+.dark .bg-primary {
+  background-image: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-500) 50%, var(--color-brand-400));
+  box-shadow: var(--shadow-neu-btn);
+}
+/* Default violet accent: primary actions blend violet → fuchsia → pink,
+   like the reference image. Other accents keep their own family gradient. */
+html.dark[data-accent="violet"] .bg-brand-500,
+html.dark[data-accent="violet"] .bg-primary {
+  background-image: linear-gradient(135deg, #7C3AED, #C026D3 50%, #EC4899);
+}
+html.dark[data-accent="violet"] button[role="switch"][aria-checked="true"] {
+  background-image: linear-gradient(135deg, #7C3AED, #C026D3 50%, #EC4899);
+}
+.dark .bg-brand-500:active,
+.dark .bg-primary:active {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  filter: brightness(0.95);
+}
+
+/* Clickable cards: hover lifts the slab higher off the page. */
+.dark a.bg-surface,
+.dark button.bg-surface {
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.dark a.bg-surface:hover,
+.dark button.bg-surface:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-warm);
+}
+
+/* Switches, reference-style: OFF = inset dark track + gray knob,
+   ON = clean gradient track + white knob, no glow. */
+.dark button[role="switch"] {
+  box-shadow: var(--shadow-neu-inset);
+}
+.dark button[role="switch"][aria-checked="true"] {
+  background-image: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-500) 50%, var(--color-brand-400));
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+.dark button[role="switch"] > span {
+  background-image: linear-gradient(180deg, #d4d4d8, #a1a1aa);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+html.dark button[role="switch"][aria-checked="true"] > span {
+  background-image: linear-gradient(180deg, #ffffff, #e4e4e7);
+}
+
+/* Selection + scrollbar follow the accent. */
+.dark ::selection {
+  background: color-mix(in srgb, var(--color-brand-500) 55%, transparent);
+  color: #ffffff;
+}
+.dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #26262f;
+  border-radius: 8px;
+  border: 2px solid #121214;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-brand-500) 45%, #26262f);
+}
+
+/* ============================================================
+   9Router Pro — Light neumorphism (owner order 2026-12-11: two modes,
+   dark default + light opt-in). Exact mirror of the dark block above:
+   white floating slabs on a gray-lavender page, one soft drop shadow
+   below + top sheen, carved-in fields/tracks only, no glow, no lines.
+   Every rule is scoped html:not(.dark) so dark rendering is untouched.
+   ============================================================ */
+html:not(.dark) body {
+  background: #E9EAF0;
+}
+
+/* Floating slabs: white sheets hovering above the page. */
+html:not(.dark) .bg-surface {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(250, 250, 253, 0.95));
+  border: 1px solid transparent;
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 #ffffff, 0 24px 48px rgba(31, 31, 51, 0.12), 0 4px 12px rgba(31, 31, 51, 0.06);
+}
+html:not(.dark) .bg-surface-2 {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(246, 247, 251, 0.8));
+  border: 1px solid transparent;
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 20px rgba(31, 31, 51, 0.08);
+}
+html:not(.dark) .bg-surface-3 {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(243, 244, 249, 0.75));
+  border: 1px solid transparent;
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 14px rgba(31, 31, 51, 0.07);
+}
+
+/* Code/log beds (.neu-inset, pre) stay dark in both modes — only their
+   inherited text needs to stay light-readable on the dark bed. Segmented
+   tracks (.seg-track) carve into the light page instead. */
+html:not(.dark) .neu-inset {
+  color: #c9c9d1;
+}
+html:not(.dark) .seg-track {
+  background-color: #E4E5EE;
+  box-shadow: var(--shadow-neu-inset);
+}
+
+/* Sidebar + header: same slab treatment, shape unchanged. */
+html:not(.dark) aside,
+html:not(.dark) header {
+  background-image: linear-gradient(180deg, #FFFFFF, #F6F7FB);
+  border-color: transparent;
+}
+html:not(.dark) aside {
+  margin: 12px;
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 #ffffff, 0 24px 48px rgba(31, 31, 51, 0.12);
+}
+html:not(.dark) header {
+  margin: 12px 12px 0;
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 #ffffff, 0 12px 24px rgba(31, 31, 51, 0.10);
+}
+
+/* Sidebar nav: hover lifts, active is a tinted lifted pill. Per-item
+   inline icon colors stay as authored in both modes. */
+html:not(.dark) aside nav a {
+  color: #4A4A5A;
+  border-radius: 16px;
+}
+html:not(.dark) aside nav a .material-symbols-outlined,
+html:not(.dark) aside nav button .material-symbols-outlined {
+  color: color-mix(in srgb, var(--color-brand-500) 55%, #3A3A4A);
+}
+html:not(.dark) aside nav a:hover {
+  background-image: linear-gradient(180deg, #FFFFFF, #F2F3F8);
+  box-shadow: var(--shadow-soft);
+}
+html:not(.dark) aside nav a:hover .material-symbols-outlined {
+  color: var(--color-brand-600);
+}
+html:not(.dark) aside nav a.text-primary {
+  background: color-mix(in srgb, var(--color-brand-500) 12%, transparent);
+  box-shadow: 0 8px 16px rgba(31, 31, 51, 0.12);
+}
+html:not(.dark) aside nav a.text-primary .material-symbols-outlined {
+  color: var(--color-brand-600);
+}
+
+/* Header icons: dark neutral. */
+html:not(.dark) header .material-symbols-outlined {
+  color: #4A4A5A;
+}
+
+/* Headings stay solid. */
+html:not(.dark) main h1,
+html:not(.dark) main h2 {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--color-text);
+}
+
+/* Fields carve in: gray-lavender bed + inset shadow, no border. */
+html:not(.dark) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html:not(.dark) select {
+  background-color: #E4E5EE;
+  border-color: transparent;
+  border-radius: 999px;
+  box-shadow: var(--shadow-neu-inset);
+}
+html:not(.dark) textarea {
+  background-color: #E4E5EE;
+  border-color: transparent;
+  border-radius: 20px;
+  box-shadow: var(--shadow-neu-inset);
+}
+
+/* Brand actions: same accent gradient slab as dark. */
+html:not(.dark) .bg-brand-500,
+html:not(.dark) .bg-primary {
+  background-image: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-500) 50%, var(--color-brand-400));
+  box-shadow: var(--shadow-neu-btn);
+}
+html:not(.dark)[data-accent="violet"] .bg-brand-500,
+html:not(.dark)[data-accent="violet"] .bg-primary {
+  background-image: linear-gradient(135deg, #7C3AED, #C026D3 50%, #EC4899);
+}
+html:not(.dark)[data-accent="violet"] button[role="switch"][aria-checked="true"] {
+  background-image: linear-gradient(135deg, #7C3AED, #C026D3 50%, #EC4899);
+}
+html:not(.dark) .bg-brand-500:active,
+html:not(.dark) .bg-primary:active {
+  box-shadow: 0 2px 6px rgba(31, 31, 51, 0.18);
+  filter: brightness(0.97);
+}
+
+/* Clickable cards: hover lifts the slab higher off the page. */
+html:not(.dark) a.bg-surface,
+html:not(.dark) button.bg-surface {
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+html:not(.dark) a.bg-surface:hover,
+html:not(.dark) button.bg-surface:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-warm);
+}
+
+/* Switches: OFF = inset light track + white knob, ON = gradient track. */
+html:not(.dark) button[role="switch"] {
+  box-shadow: var(--shadow-neu-inset);
+}
+html:not(.dark) button[role="switch"]:not([aria-checked="true"]) {
+  background-color: #E4E5EE;
+  background-image: none;
+}
+html:not(.dark) button[role="switch"][aria-checked="true"] {
+  background-image: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-500) 50%, var(--color-brand-400));
+  box-shadow: 0 6px 14px rgba(31, 31, 51, 0.18);
+}
+html:not(.dark) button[role="switch"] > span {
+  background-image: linear-gradient(180deg, #ffffff, #ECECF3);
+  box-shadow: 0 2px 5px rgba(31, 31, 51, 0.25);
+}
+html:not(.dark) button[role="switch"][aria-checked="true"] > span {
+  background-image: linear-gradient(180deg, #ffffff, #ffffff);
+}
+
+/* Selection + scrollbar follow the accent. */
+html:not(.dark) ::selection {
+  background: color-mix(in srgb, var(--color-brand-500) 28%, transparent);
+  color: var(--color-text);
+}
+html:not(.dark) ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+html:not(.dark) ::-webkit-scrollbar-track {
+  background: transparent;
+}
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: #C9CAD6;
+  border-radius: 8px;
+  border: 2px solid #E9EAF0;
+}
+html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-brand-500) 45%, #C9CAD6);
+}
+
+/* ============================================================
+   Fix native select dropdowns in dark mode
+   ============================================================ */
+select {
+  color-scheme: light;
+}
+
+.dark select {
+  color-scheme: dark;
+}
+
+.dark select option {
+  background-color: var(--color-surface);
+  color: var(--color-text-main);
+}
+
+@theme inline {
+  /* Brand scale */
+  --color-brand-50: var(--color-brand-50);
+  --color-brand-100: var(--color-brand-100);
+  --color-brand-200: var(--color-brand-200);
+  --color-brand-300: var(--color-brand-300);
+  --color-brand-400: var(--color-brand-400);
+  --color-brand-500: var(--color-brand-500);
+  --color-brand-600: var(--color-brand-600);
+  --color-brand-700: var(--color-brand-700);
+  --color-brand-800: var(--color-brand-800);
+  --color-brand-900: var(--color-brand-900);
+
+  /* Primary aliases */
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+
+  /* Semantic */
+  --color-bg: var(--color-bg);
+  --color-bg-alt: var(--color-bg-alt);
+  --color-surface: var(--color-surface);
+  --color-surface-2: var(--color-surface-2);
+  --color-surface-3: var(--color-surface-3);
+  --color-sidebar: var(--color-sidebar);
+  --color-border: var(--color-border);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-text: var(--color-text);
+  --color-text-main: var(--color-text-main);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-subtle: var(--color-text-subtle);
+  --color-accent: var(--color-brand-500);
+  --color-danger: var(--color-danger);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-info: var(--color-info);
+
+  /* Static fallbacks (explicit per-mode usage if needed) */
+  --color-bg-light: #FCFBF9;
+  --color-bg-dark: #1a1a1a;
+  --color-surface-light: #ffffff;
+  --color-surface-dark: #262626;
+  --color-sidebar-light: #F4F1EC;
+  --color-sidebar-dark: #1F1F1E;
+  --color-border-light: #e5e7eb;
+  --color-border-dark: #333333;
+  --color-text-main-light: #0a0a0a;
+  --color-text-main-dark: #ededed;
+  --color-text-muted-light: #6B7280;
+  --color-text-muted-dark: #9ca3af;
+
+  /* Radius */
+  --radius-brand: var(--radius-brand);
+  --radius-brand-lg: var(--radius-brand-lg);
+
+  /* Shadows */
+  --shadow-soft: var(--shadow-soft);
+  --shadow-warm: var(--shadow-warm);
+  --shadow-elevated: var(--shadow-elevated);
+  --shadow-elev: var(--shadow-elev);
+  --shadow-focus: var(--shadow-focus);
+
+  /* Font - Inter primary, Apple system fallback */
+  --font-sans: 'Nunito', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
+}
+
+/* Base */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection - brand-tinted */
+::selection {
+  background-color: color-mix(in srgb, var(--color-brand-500) 28%, transparent);
+  color: var(--color-text-main);
+}
+.dark ::selection {
+  background-color: color-mix(in srgb, var(--color-brand-500) 45%, transparent);
+  color: #ffffff;
+}
+
+/* iOS keyboard accent */
+input, textarea {
+  accent-color: var(--color-primary);
+}
+
+/* Scrollbar (custom-scrollbar utility kept for compat) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.3);
+  border-radius: 20px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-primary);
+}
+
+/* Thin horizontal scrollbar - brand colored */
+.scroll-thin-x {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-brand-500) 55%, transparent) transparent;
+}
+.dark .scroll-thin-x {
+  scrollbar-color: color-mix(in srgb, var(--color-brand-500) 55%, transparent) transparent;
+}
+.scroll-thin-x::-webkit-scrollbar { height: 3px; }
+.scroll-thin-x::-webkit-scrollbar-track { background: transparent; }
+.scroll-thin-x::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-brand-500) 55%, transparent);
+  border-radius: 3px;
+}
+.dark .scroll-thin-x::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-brand-500) 55%, transparent);
+}
+
+/* Global thin mac-like scrollbars (overrides clunky Windows/Linux default) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 120, 120, 0.35) transparent;
+}
+.dark * {
+  scrollbar-color: rgba(180, 180, 180, 0.3) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(120, 120, 120, 0.35);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(120, 120, 120, 0.55);
+}
+.dark *::-webkit-scrollbar-thumb {
+  background-color: rgba(180, 180, 180, 0.3);
+}
+.dark *::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(180, 180, 180, 0.5);
+}
+
+/* Reusable elevated card */
+.card-soft {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-brand-lg);
+}
+.card-elev {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-elev);
+  border-radius: var(--radius-brand-lg);
+}
+
+
+/* macOS Vibrancy */
+.bg-vibrancy {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.72);
+}
+.dark .bg-vibrancy {
+  background: rgba(38, 38, 38, 0.72);
+}
+
+/* macOS Traffic Lights */
+.traffic-lights {
+  display: flex;
+  gap: 8px;
+}
+.traffic-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.traffic-light.red { background: #FF5F56; }
+.traffic-light.yellow { background: #FFBD2E; }
+.traffic-light.green { background: #27C93F; }
+
+/* Material Symbols — in @layer base so Tailwind display utilities
+   (hidden, flex, sm:inline) on icon spans actually win; unlayered CSS
+   beats @layer utilities regardless of specificity. */
+@layer base {
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined', sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.material-symbols-outlined.fill-1 {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+}
+
+/* Disable text selection on buttons */
+button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Tailwind v4 dropped default button cursor — restore globally */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+label[for],
+summary,
+select {
+  cursor: pointer;
+}
+
+button:disabled,
+[role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin { animation: spin 1s linear infinite; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+
+@keyframes slideInFromRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInFromTop {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.slide-in-right { animation: slideInFromRight 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.fade-in { animation: fadeIn 0.2s ease-out forwards; }
+.slide-in-top { animation: slideInFromTop 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+
+
+
+/* Landing-style faint grid overlay (use absolute pos inside relative parent) */
+.landing-grid {
+  background-image:
+    linear-gradient(to right, var(--color-accent) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-accent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.08;
+}
+.dark .landing-grid {
+  opacity: 0.04;
+}
+
+
+/* React Flow controls: match app theme */
+.react-flow-controls-custom {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.react-flow-controls-custom button {
+  background: var(--color-surface);
+  color: var(--color-text-main);
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.react-flow-controls-custom button:last-child {
+  border-bottom: 0;
+}
+
+.react-flow-controls-custom button:hover {
+  background: var(--color-bg-alt);
+}
+
+/* Changelog markdown body */
+.changelog-body h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.changelog-body h1:first-child { margin-top: 0; }
+.changelog-body h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+  color: var(--color-primary);
+}
+.changelog-body h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0.75rem 0 0.4rem;
+}
+.changelog-body ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+.changelog-body li { margin: 0.25rem 0; line-height: 1.6; }
+.changelog-body p { margin: 0.5rem 0; line-height: 1.6; }
+.changelog-body code {
+  background: var(--color-bg-alt);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.875em;
+  font-family: ui-monospace, monospace;
+}
+.changelog-body a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.changelog-body hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 1.5rem 0;
+}
+
+/* ============================================================
+   opt67 — full-element reference match (CSS only, logic untouched).
+   Reference language: every element is a pill or a big-radius slab,
+   faces barely lighter than the page, float from a soft diffused
+   shadow, no outlines, no glow. Cards/sidebar/header float with
+   gaps; buttons + single-line fields are full pills; toggles are
+   gradient-track pills; sliders are thin tracks + white knobs.
+   ============================================================ */
+/* All buttons are pills — except switches (own geometry) and
+   card-buttons (slabs, keep 24px). */
+.dark button:not([role="switch"]):not(.bg-surface) {
+  border-radius: 999px;
+}
+.dark a.bg-brand-500,
+.dark a.bg-primary {
+  border-radius: 999px;
+}
+.dark .react-flow-controls-custom button {
+  border-radius: 8px;
+}
+/* Reusable elevated cards follow the reference radius. */
+.card-soft,
+.card-elev {
+  border-radius: 24px;
+}
+/* Sliders: thin dark track + white knob with drop shadow. The custom
+   color hue slider keeps its own rainbow styling — it is excluded. */
+.dark input[type="range"]:not(.hue-slider) {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  height: 24px;
+}
+.dark input[type="range"]:not(.hue-slider)::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #26262f;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.dark input[type="range"]:not(.hue-slider)::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(180deg, #ffffff, #e4e4e7);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+.dark input[type="range"]:not(.hue-slider)::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #26262f;
+}
+.dark input[type="range"]:not(.hue-slider)::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+/* Native progress: thin track + gradient fill. */
+.dark progress {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #26262f;
+  overflow: hidden;
+}
+.dark progress::-webkit-progress-bar {
+  background: #26262f;
+  border-radius: 999px;
+}
+.dark progress::-webkit-progress-value {
+  background-image: linear-gradient(90deg, var(--color-brand-600), var(--color-brand-500), var(--color-brand-400));
+  border-radius: 999px;
+}
+.dark progress::-moz-progress-bar {
+  background-image: linear-gradient(90deg, var(--color-brand-600), var(--color-brand-500), var(--color-brand-400));
+  border-radius: 999px;
+}
+/* Tables: hairline rows only, small gray headers — no boxes. */
+.dark table th {
+  color: #9b9ba8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.dark table td,
+.dark table th {
+  border-color: transparent;
+}
+/* Dialogs + menus float as reference slabs. */
+.dark [role="dialog"] {
+  border-radius: 24px;
+  box-shadow: var(--shadow-elev);
+}
+.dark [role="menu"],
+.dark [role="listbox"] {
+  border-radius: 20px;
+  box-shadow: var(--shadow-elev);
+}
+
+/* opt67 light mirror — same geometry, light beds. */
+html:not(.dark) button:not([role="switch"]):not(.bg-surface) {
+  border-radius: 999px;
+}
+html:not(.dark) a.bg-brand-500,
+html:not(.dark) a.bg-primary {
+  border-radius: 999px;
+}
+html:not(.dark) .react-flow-controls-custom button {
+  border-radius: 8px;
+}
+html:not(.dark) input[type="range"]:not(.hue-slider) {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  height: 24px;
+}
+html:not(.dark) input[type="range"]:not(.hue-slider)::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #D8D9E4;
+  box-shadow: inset 0 1px 2px rgba(31, 31, 51, 0.18);
+}
+html:not(.dark) input[type="range"]:not(.hue-slider)::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(180deg, #ffffff, #ECECF3);
+  box-shadow: 0 2px 8px rgba(31, 31, 51, 0.25);
+}
+html:not(.dark) input[type="range"]:not(.hue-slider)::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #D8D9E4;
+}
+html:not(.dark) input[type="range"]:not(.hue-slider)::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(31, 31, 51, 0.25);
+}
+html:not(.dark) progress {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #D8D9E4;
+  overflow: hidden;
+}
+html:not(.dark) progress::-webkit-progress-bar {
+  background: #D8D9E4;
+  border-radius: 999px;
+}
+html:not(.dark) progress::-webkit-progress-value {
+  background-image: linear-gradient(90deg, var(--color-brand-600), var(--color-brand-500), var(--color-brand-400));
+  border-radius: 999px;
+}
+html:not(.dark) progress::-moz-progress-bar {
+  background-image: linear-gradient(90deg, var(--color-brand-600), var(--color-brand-500), var(--color-brand-400));
+  border-radius: 999px;
+}
+html:not(.dark) table th {
+  color: #5E5E6E;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+html:not(.dark) table td,
+html:not(.dark) table th {
+  border-color: transparent;
+}
+html:not(.dark) [role="dialog"] {
+  border-radius: 24px;
+  box-shadow: var(--shadow-elev);
+}
+html:not(.dark) [role="menu"],
+html:not(.dark) [role="listbox"] {
+  border-radius: 20px;
+  box-shadow: var(--shadow-elev);
+}
+
+/* ============================================================
+   opt69 — no lines, like the reference. Every outline, rim and
+   divider goes transparent: card borders, menu/table dividers,
+   bordered control boxes. Separation comes from soft shadows
+   and spacing only, never from a drawn line.
+   ============================================================ */
+.border-white\/5,
+.border-black\/5,
+.border-border,
+.border-border-subtle {
+  border-color: transparent;
+}
+.react-flow-controls-custom {
+  border-color: transparent;
+}
+.react-flow-controls-custom button {
+  border-bottom-color: transparent;
+}
+
+/* opt70 — featured gradient card, like the reference's purple hero
+   card: violet → fuchsia → deep purple, white content, violet glow
+   shadow. No tilt: the grid stays aligned on phone + laptop. */
+.dark .overview-hero {
+  background-image: linear-gradient(150deg, var(--color-brand-600), var(--color-brand-500) 55%, var(--color-brand-900));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 24px 48px color-mix(in srgb, var(--color-brand-900) 45%, transparent), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* opt70 light: same violet hero, softer violet shadow on the light page.
+   Content stays white (the big number inherits color). */
+html:not(.dark) .overview-hero {
+  background-image: linear-gradient(150deg, var(--color-brand-600), var(--color-brand-500) 55%, var(--color-brand-900));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 24px 48px color-mix(in srgb, var(--color-brand-900) 35%, transparent);
+}
+
+/* ============================================================
+   opt71 — every remaining line goes transparent. opt69 only
+   covered /5 + border + border-subtle, but the codebase also
+   draws outlines with /10 /15 /20 /25, border/40–70, primary +
+   accent + success + error tints, divide utilities, and — the
+   biggest leftover — ring outlines (ring-1/ring-2 + colored
+   rings on cards and selected elements). Focus/hover variants
+   are untouched: they are different class tokens, so keyboard
+   focus and hover feedback survive; only static outlines die.
+   Plain border-primary is deliberately NOT covered: the login
+   spinner draws its arc with it.
+   ============================================================ */
+.border-white\/10,
+.border-black\/10,
+.border-white\/15,
+.border-black\/15,
+.border-white\/20,
+.border-black\/20,
+.border-white\/25,
+.border-border\/50,
+.border-border\/40,
+.border-border\/70,
+.border-border\/60,
+.border-primary\/40,
+.border-primary\/50,
+.border-primary\/30,
+.border-primary\/20,
+.border-accent\/20,
+.border-accent\/30,
+.border-accent\/60,
+.border-success\/40,
+.border-error\/20 {
+  border-color: transparent;
+}
+.divide-white\/5 > :not([hidden]) ~ :not([hidden]),
+.divide-black\/5 > :not([hidden]) ~ :not([hidden]),
+.divide-border\/50 > :not([hidden]) ~ :not([hidden]),
+.divide-border\/30 > :not([hidden]) ~ :not([hidden]) {
+  border-color: transparent;
+}
+.ring,
+.ring-1,
+.ring-2 {
+  --tw-ring-color: transparent;
+}
+.outline-primary\/60 {
+  outline-color: transparent;
+}
+
+/* ============================================================
+   opt72 — dark/light color consistency (owner order 2026-12-22).
+   One rule set so no accent or status color clashes or washes out
+   in either mode:
+   - Accent TEXT uses the readable step of the scale per mode
+     (700 on light, 400 on dark); accent fills keep 500/600.
+     Amber/cyan/emerald/coral 500 on white is 2.1-3.2:1, unreadable.
+   - Hardcoded Tailwind status text (text-yellow-400 etc. authored
+     for dark, text-green-600 etc. authored for light) is remapped
+     to the readable step of the same hue in the opposite mode.
+     Scoped to .dashboard-shell so the always-dark landing is
+     untouched; paired dark: variants still win where authored.
+   - Violet keeps its signature violet->fuchsia->pink blend on
+     progress + hero; every other accent (incl. custom) follows
+     its own brand scale instead of clashing violet.
+   ============================================================ */
+html:not(.dark) .dashboard-shell .text-primary,
+html:not(.dark) .dashboard-shell .text-brand-400,
+html:not(.dark) .dashboard-shell .text-brand-500,
+html:not(.dark) .dashboard-shell .hover\:text-primary:hover {
+  color: var(--color-brand-700);
+}
+.dark .dashboard-shell .text-primary,
+.dark .dashboard-shell .text-brand-600,
+.dark .dashboard-shell .text-brand-700,
+.dark .dashboard-shell .hover\:text-primary:hover {
+  color: var(--color-brand-400);
+}
+/* Light mode: pale status text -> 700 step of same hue. */
+html:not(.dark) .dashboard-shell .text-yellow-300,
+html:not(.dark) .dashboard-shell .text-yellow-400 { color: #a16207; }
+html:not(.dark) .dashboard-shell .text-amber-300,
+html:not(.dark) .dashboard-shell .text-amber-400 { color: #b45309; }
+html:not(.dark) .dashboard-shell .text-green-400,
+html:not(.dark) .dashboard-shell .text-emerald-400 { color: #047857; }
+html:not(.dark) .dashboard-shell .text-red-300,
+html:not(.dark) .dashboard-shell .text-red-400 { color: #b91c1c; }
+html:not(.dark) .dashboard-shell .text-blue-400 { color: #1d4ed8; }
+html:not(.dark) .dashboard-shell .text-cyan-400 { color: #0e7490; }
+html:not(.dark) .dashboard-shell .text-gray-300,
+html:not(.dark) .dashboard-shell .text-gray-400 { color: #5E5E6E; }
+/* Dark mode: deep status text -> 400 step of same hue. */
+.dark .dashboard-shell .text-green-600,
+.dark .dashboard-shell .text-green-700,
+.dark .dashboard-shell .text-emerald-600 { color: #4ade80; }
+.dark .dashboard-shell .text-red-600,
+.dark .dashboard-shell .text-red-700 { color: #f87171; }
+.dark .dashboard-shell .text-yellow-600,
+.dark .dashboard-shell .text-yellow-700,
+.dark .dashboard-shell .text-yellow-800 { color: #facc15; }
+.dark .dashboard-shell .text-amber-600,
+.dark .dashboard-shell .text-amber-700 { color: #fbbf24; }
+.dark .dashboard-shell .text-blue-600,
+.dark .dashboard-shell .text-blue-700 { color: #60a5fa; }
+.dark .dashboard-shell .text-violet-600,
+.dark .dashboard-shell .text-violet-700,
+.dark .dashboard-shell .text-purple-600 { color: #a78bfa; }
+.dark .dashboard-shell .text-pink-600 { color: #f472b6; }
+/* Violet signature blend stays violet-only. */
+html[data-accent="violet"] progress::-webkit-progress-value,
+html[data-accent="violet"] progress::-moz-progress-bar {
+  background-image: linear-gradient(90deg, #7C3AED, #C026D3, #EC4899);
+}
+html[data-accent="violet"] .overview-hero {
+  background-image: linear-gradient(150deg, #7C3AED, #C026D3 55%, #4C1D95);
+}
+
+/* Low-end / reduced-motion: kill decorative animation work. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+/* Long card lists: skip off-screen rendering until scrolled near. */
+.cv-auto { content-visibility: auto; contain-intrinsic-size: auto 120px; }
+
+/* ============================================================
+   9Router Pro — Black + Blue + Silhouette palette & component card style
+   Scoped to .dashboard-shell so legacy dashboard pages match ui.css /
+   component.html without changing /landing.
+   ============================================================ */
+.dashboard-shell {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #4f9cff;
+  --color-brand-600: #3b82f6;
+  --color-brand-700: #2563eb;
+  --color-brand-800: #1d4ed8;
+  --color-brand-900: #1e3a8a;
+  --color-primary: #4f9cff;
+  --color-primary-hover: #3b82f6;
+  --color-bg: #05070b;
+  --color-bg-alt: #080c14;
+  --color-surface: #0b1018;
+  --color-surface-2: #111a2b;
+  --color-surface-3: #1d2d4a;
+  --color-sidebar: #0b1018;
+  --color-border: #1c2638;
+  --color-border-subtle: #1c2638;
+  --color-text: #f8fafc;
+  --color-text-main: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-text-subtle: #64748b;
+  --color-info: #38bdf8;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --radius-brand: 12px;
+  --radius-brand-lg: 18px;
+  --shadow-soft: inset 0 1px 0 rgba(148, 163, 184, 0.08);
+  --shadow-warm: 0 16px 40px rgba(79, 156, 255, 0.14);
+  --shadow-elevated: inset 0 1px 0 rgba(148, 163, 184, 0.10), 0 20px 44px rgba(2, 6, 18, 0.55);
+  --shadow-elev: inset 0 1px 0 rgba(148, 163, 184, 0.10), 0 20px 44px rgba(2, 6, 18, 0.55);
+  --shadow-neu-inset: none;
+  --shadow-neu-btn: none;
+  --shadow-focus: 0 0 0 3px rgba(79, 156, 255, 0.22);
+  color-scheme: dark;
+  color: #f8fafc;
+}
+.dashboard-shell .bg-surface {
+  background: linear-gradient(180deg, #0d1420, #0b1018);
+  background-image: linear-gradient(180deg, #0d1420, #0b1018);
+  border: 1px solid #1c2638;
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.08);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.dashboard-shell .bg-surface-2 {
+  background: #111a2b;
+  background-image: none;
+  border: 1px solid #1c2638;
+  border-radius: 14px;
+  box-shadow: none;
+}
+.dashboard-shell .bg-surface-3 {
+  background: #1d2d4a;
+  background-image: none;
+  border: 1px solid #263754;
+  border-radius: 14px;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .dashboard-shell a.bg-surface:hover,
+  .dashboard-shell button.bg-surface:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, #4f9cff 55%, #1c2638);
+    box-shadow: 0 16px 40px rgba(79, 156, 255, 0.14);
+  }
+}
+.dashboard-shell .bg-brand-500,
+.dashboard-shell .bg-primary,
+html.dark[data-accent="violet"] .dashboard-shell .bg-brand-500,
+html.dark[data-accent="violet"] .dashboard-shell .bg-primary,
+html:not(.dark)[data-accent="violet"] .dashboard-shell .bg-brand-500,
+html:not(.dark)[data-accent="violet"] .dashboard-shell .bg-primary {
+  background: #4f9cff;
+  background-image: none;
+  color: #030914;
+  box-shadow: none;
+}
+.dashboard-shell button:not([role="switch"]):not(.bg-surface):not(.ui-avatar) {
+  border-radius: 12px;
+}
+.dashboard-shell a.bg-brand-500,
+.dashboard-shell a.bg-primary {
+  border-radius: 12px;
+}
+.dashboard-shell input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.dashboard-shell select,
+.dashboard-shell textarea {
+  background-color: #05070b;
+  border: 1px solid #1c2638;
+  border-radius: 12px;
+  box-shadow: none;
+  color: #f8fafc;
+}
+.dashboard-shell input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+.dashboard-shell select:focus,
+.dashboard-shell textarea:focus {
+  border-color: #4f9cff;
+  box-shadow: 0 0 0 3px rgba(79, 156, 255, 0.22);
+}
+.dashboard-shell button[role="switch"] {
+  box-shadow: none;
+  border: 1px solid #263754;
+}
+.dashboard-shell button[role="switch"]:not([aria-checked="true"]) {
+  background: #111a2b;
+  background-image: none;
+}
+.dashboard-shell button[role="switch"][aria-checked="true"],
+html.dark[data-accent="violet"] .dashboard-shell button[role="switch"][aria-checked="true"],
+html:not(.dark)[data-accent="violet"] .dashboard-shell button[role="switch"][aria-checked="true"] {
+  background: #4f9cff;
+  background-image: none;
+  border-color: #4f9cff;
+  box-shadow: none;
+}
+.dashboard-shell progress::-webkit-progress-value,
+.dashboard-shell progress::-moz-progress-bar,
+html[data-accent="violet"] .dashboard-shell progress::-webkit-progress-value,
+html[data-accent="violet"] .dashboard-shell progress::-moz-progress-bar {
+  background: #4f9cff;
+  background-image: none;
+}
+.dashboard-shell .overview-hero,
+html[data-accent="violet"] .dashboard-shell .overview-hero {
+  background: linear-gradient(145deg, #070d18 0%, #0f1f3d 55%, #172e59 100%);
+  background-image: linear-gradient(145deg, #070d18 0%, #0f1f3d 55%, #172e59 100%);
+  border: 1px solid #263754;
+  border-radius: 18px;
+  color: #f8fafc;
+  box-shadow: inset 0 1px 0 rgba(147, 197, 253, 0.14), 0 20px 44px rgba(2, 6, 18, 0.5);
+}
+html:not(.dark) .dashboard-shell .text-primary,
+html:not(.dark) .dashboard-shell .text-brand-400,
+html:not(.dark) .dashboard-shell .text-brand-500,
+html:not(.dark) .dashboard-shell .hover\:text-primary:hover,
+.dark .dashboard-shell .text-primary,
+.dark .dashboard-shell .text-brand-600,
+.dark .dashboard-shell .text-brand-700,
+.dark .dashboard-shell .hover\:text-primary:hover {
+  color: #60a5fa;
+}
+.dashboard-shell .border-border,
+.dashboard-shell .border-border-subtle {
+  border-color: #1c2638;
+}
+.dashboard-shell .text-text-main {
+  color: #f8fafc;
+}
+.dashboard-shell .text-text-muted {
+  color: #94a3b8;
+}
+html:not(.dark) .dashboard-shell .text-yellow-300,
+html:not(.dark) .dashboard-shell .text-yellow-400 { color: #facc15; }
+html:not(.dark) .dashboard-shell .text-amber-300,
+html:not(.dark) .dashboard-shell .text-amber-400 { color: #fbbf24; }
+html:not(.dark) .dashboard-shell .text-green-400,
+html:not(.dark) .dashboard-shell .text-emerald-400 { color: #4ade80; }
+html:not(.dark) .dashboard-shell .text-red-300,
+html:not(.dark) .dashboard-shell .text-red-400 { color: #f87171; }
+html:not(.dark) .dashboard-shell .text-blue-400 { color: #60a5fa; }
+html:not(.dark) .dashboard-shell .text-cyan-400 { color: #38bdf8; }
+html:not(.dark) .dashboard-shell .text-gray-300,
+html:not(.dark) .dashboard-shell .text-gray-400 { color: #94a3b8; }
+.dashboard-shell ::-webkit-scrollbar-thumb {
+  background: #1c2638;
+  border-color: #05070b;
+}
+.dashboard-shell ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, #4f9cff 45%, #1c2638);
+}

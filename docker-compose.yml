@@ -1,0 +1,61 @@
+# ZR-ROUTER — build the image from THIS repo.
+# There is no Pro image on Docker Hub: decolua/9router is the upstream
+# original and does NOT contain Pro features (Prompt Injection, key
+# quotas/limits, Admin, spam ranking). Deploying it silently downgrades.
+services:
+  zr-router:
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-0.5.109-pro.41}
+    image: zr-router:local
+    container_name: zr-router
+    restart: unless-stopped
+    stop_grace_period: 30s
+    # Hard cap so a burst cannot eat the host. The entrypoint sizes the
+    # Node heap from this limit (55%); raise both together if you run a
+    # huge fleet. Without a cap V8 grows RSS to 2-3GB on big hosts.
+    mem_limit: 1g
+    ports:
+      - "20127:20127"
+    volumes:
+      - zr-data:/app/data
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /app/data
+      PORT: "20127"
+      HOSTNAME: "0.0.0.0"
+      NODE_ENV: production
+      # Optional Headroom sidecar (see below). Leave unset unless you run it.
+      # HEADROOM_URL: http://headroom:8787
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:20127/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Optional: Headroom token-saver sidecar (third-party image, not required
+  # for routing). Uncomment this service AND the HEADROOM_URL line above,
+  # then enable Headroom in the dashboard (Endpoint -> Token Saver).
+  # headroom:
+  #   image: ghcr.io/chopratejas/headroom:latest
+  #   container_name: headroom
+  #   restart: unless-stopped
+  #   ports:
+  #     - "127.0.0.1:8787:8787"
+  #   logging:
+  #     driver: json-file
+  #     options:
+  #       max-size: "10m"
+  #       max-file: "3"
+
+volumes:
+  zr-data:
+    name: zr-data
